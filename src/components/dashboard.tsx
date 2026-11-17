@@ -39,6 +39,7 @@ import {
 } from "@/lib/services";
 import { demoData } from "@/lib/demo";
 import ThemeSelector from "@/components/theme-selector";
+import AccessibleModal from "@/components/accessible-modal";
 import Brand from "@/components/service-brand";
 type View = "overview" | "incidents" | "favorites" | "webhooks";
 function relative(date: string) {
@@ -163,7 +164,10 @@ export default function Dashboard() {
   }
   return (
     <div className="app-shell">
-      <aside className={`sidebar ${menuOpen ? "open" : ""}`}>
+      <aside
+        id="admin-navigation"
+        className={`sidebar ${menuOpen ? "open" : ""}`}
+      >
         <a className="wordmark" href="/admin" aria-label="LotmhPulse admin">
           <span className="brand-symbol">
             <Activity size={23} />
@@ -259,6 +263,8 @@ export default function Dashboard() {
             <button
               className="mobile-menu icon-button"
               aria-label="Abrir menu"
+              aria-expanded={menuOpen}
+              aria-controls="admin-navigation"
               onClick={() => setMenuOpen(true)}
             >
               <Menu size={20} />
@@ -293,7 +299,7 @@ export default function Dashboard() {
             <span className="avatar">LH</span>
           </div>
         </header>
-        <main>
+        <main id="main-content" tabIndex={-1}>
           <div className="page-heading">
             <div>
               <div className="eyebrow">
@@ -385,8 +391,8 @@ export default function Dashboard() {
                   </div>
                   <p>
                     Use o identificador de um serviço cadastrado, como{" "}
-                    <code>github</code>, <code>claude</code> ou <code>aws</code>
-                    . O token é configurado no servidor em{" "}
+                    <code>github</code>, <code>claude</code> ou{" "}
+                    <code>asaas</code>. O token é configurado no servidor em{" "}
                     <code>WEBHOOK_SECRET</code>.
                   </p>
                   <div className="code-heading">
@@ -458,9 +464,12 @@ export default function Dashboard() {
                   </span>
                 </div>
                 <p className="muted">
-                  AWS, Microsoft, Stripe e Google Cloud aguardam seu adaptador
-                  ou webhook. Os demais tentam consultar as APIs públicas
-                  configuradas.
+                  {services
+                    .filter((service) => !service.api)
+                    .map((service) => service.name)
+                    .join(", ")}{" "}
+                  aguardam seu adaptador ou webhook. Os demais consultam as APIs
+                  públicas configuradas.
                 </p>
               </article>
             </section>
@@ -622,10 +631,9 @@ export default function Dashboard() {
                         {(
                           [
                             "Todos",
-                            "Inteligência artificial",
-                            "Cloud & infraestrutura",
-                            "Desenvolvimento",
-                            "Dados & pagamentos",
+                            ...new Set(
+                              services.map((service) => service.category),
+                            ),
                           ] as Category[]
                         ).map((c) => (
                           <option key={c} value={c}>
@@ -880,127 +888,117 @@ export default function Dashboard() {
         </main>
       </div>
       {selected && (
-        <div className="modal-backdrop" onClick={() => setSelected(null)}>
-          <section
-            className="modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="service-dialog-title"
-            onClick={(e) => e.stopPropagation()}
+        <AccessibleModal
+          labelledBy="service-dialog-title"
+          onClose={() => setSelected(null)}
+        >
+          <button
+            autoFocus
+            className="close-modal icon-button"
+            aria-label="Fechar detalhes"
+            onClick={() => setSelected(null)}
           >
-            <button
-              autoFocus
-              className="close-modal icon-button"
-              aria-label="Fechar detalhes"
-              onClick={() => setSelected(null)}
-            >
-              <X size={20} />
-            </button>
-            <Brand service={selected} />
-            <span className="section-kicker">{selected.category}</span>
-            <h2 id="service-dialog-title">{selected.name}</h2>
-            <p>{selected.description}</p>
-            <div
-              className={`detail-status ${snapshot(selected.id)?.status || "unknown"}`}
-            >
-              <span className="tiny-dot" />
-              {statusLabels[snapshot(selected.id)?.status || "unknown"]}
-            </div>
-            <p className="detail-meta">
-              {snapshot(selected.id)?.updatedAt
-                ? `Última observação: ${new Date(snapshot(selected.id)!.updatedAt!).toLocaleString("pt-BR")}`
-                : "Ainda não recebemos dados para este serviço."}
-              {mode === "demo" && " • Dados demonstrativos."}
-            </p>
-            <h3>Atualizações recentes</h3>
-            {data?.incidents
-              .filter((i) => i.service === selected.id)
-              .map((i) => (
-                <div className="detail-incident" key={i.id}>
-                  <strong>{i.title}</strong>
-                  <p>{i.message}</p>
-                  <small>{relative(i.updatedAt)}</small>
-                </div>
-              ))}
-            {!data?.incidents.some((i) => i.service === selected.id) && (
-              <p className="muted">Nenhum incidente registrado neste painel.</p>
-            )}
-            <a
-              className="button dark full"
-              target="_blank"
-              rel="noreferrer"
-              href={selected.url}
-            >
-              Abrir status oficial <ExternalLink size={15} />
-            </a>
-            <button
-              className="button secondary full"
-              onClick={() => toggleFavorite(selected.id)}
-            >
-              <Star size={15} />
-              {favorites.includes(selected.id)
-                ? "Remover dos favoritos"
-                : "Adicionar aos favoritos"}
-            </button>
-          </section>
-        </div>
+            <X size={20} />
+          </button>
+          <Brand service={selected} />
+          <span className="section-kicker">{selected.category}</span>
+          <h2 id="service-dialog-title">{selected.name}</h2>
+          <p>{selected.description}</p>
+          <div
+            className={`detail-status ${snapshot(selected.id)?.status || "unknown"}`}
+          >
+            <span className="tiny-dot" />
+            {statusLabels[snapshot(selected.id)?.status || "unknown"]}
+          </div>
+          <p className="detail-meta">
+            {snapshot(selected.id)?.updatedAt
+              ? `Última observação: ${new Date(snapshot(selected.id)!.updatedAt!).toLocaleString("pt-BR")}`
+              : "Ainda não recebemos dados para este serviço."}
+            {mode === "demo" && " • Dados demonstrativos."}
+          </p>
+          <h3>Atualizações recentes</h3>
+          {data?.incidents
+            .filter((i) => i.service === selected.id)
+            .map((i) => (
+              <div className="detail-incident" key={i.id}>
+                <strong>{i.title}</strong>
+                <p>{i.message}</p>
+                <small>{relative(i.updatedAt)}</small>
+              </div>
+            ))}
+          {!data?.incidents.some((i) => i.service === selected.id) && (
+            <p className="muted">Nenhum incidente registrado neste painel.</p>
+          )}
+          <a
+            className="button dark full"
+            target="_blank"
+            rel="noreferrer"
+            href={selected.url}
+          >
+            Abrir status oficial <ExternalLink size={15} />
+          </a>
+          <button
+            className="button secondary full"
+            onClick={() => toggleFavorite(selected.id)}
+          >
+            <Star size={15} />
+            {favorites.includes(selected.id)
+              ? "Remover dos favoritos"
+              : "Adicionar aos favoritos"}
+          </button>
+        </AccessibleModal>
       )}
       {alertOpen && (
-        <div className="modal-backdrop" onClick={() => setAlertOpen(false)}>
-          <section
-            className="modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="alert-title"
-            onClick={(e) => e.stopPropagation()}
+        <AccessibleModal
+          labelledBy="alert-title"
+          onClose={() => setAlertOpen(false)}
+        >
+          <button
+            autoFocus
+            className="close-modal icon-button"
+            aria-label="Fechar alertas"
+            onClick={() => setAlertOpen(false)}
           >
-            <button
-              autoFocus
-              className="close-modal icon-button"
-              aria-label="Fechar alertas"
-              onClick={() => setAlertOpen(false)}
-            >
-              <X size={20} />
-            </button>
-            <span className="integration-icon">
-              <Bell size={25} />
-            </span>
-            <h2 id="alert-title">Fique por dentro.</h2>
-            <p>
-              Ative um aviso no painel sempre que houver incidentes ativos na
-              sua stack.
-            </p>
-            <div className="alert-option">
-              <div>
-                <strong>Alertas no painel</strong>
-                <p>Um destaque visível enquanto o LotmhPulse estiver aberto.</p>
-              </div>
-              <button
-                role="switch"
-                aria-checked={alertSaved}
-                aria-label="Ativar alertas no painel"
-                className={`toggle ${alertSaved ? "on" : ""}`}
-                onClick={() => {
-                  setAlertSaved(!alertSaved);
-                  localStorage.setItem("pulse-alerts", String(!alertSaved));
-                }}
-              >
-                <span />
-              </button>
+            <X size={20} />
+          </button>
+          <span className="integration-icon">
+            <Bell size={25} />
+          </span>
+          <h2 id="alert-title">Fique por dentro.</h2>
+          <p>
+            Ative um aviso no painel sempre que houver incidentes ativos na sua
+            stack.
+          </p>
+          <div className="alert-option">
+            <div>
+              <strong>Alertas no painel</strong>
+              <p>Um destaque visível enquanto o LotmhPulse estiver aberto.</p>
             </div>
-            <p className="muted small-text">
-              Preferência salva neste navegador. O painel atualiza
-              automaticamente a cada minuto.
-            </p>
             <button
-              className="button dark full"
-              onClick={() => setAlertOpen(false)}
+              role="switch"
+              aria-checked={alertSaved}
+              aria-label="Ativar alertas no painel"
+              className={`toggle ${alertSaved ? "on" : ""}`}
+              onClick={() => {
+                setAlertSaved(!alertSaved);
+                localStorage.setItem("pulse-alerts", String(!alertSaved));
+              }}
             >
-              <Check size={16} />
-              Concluir
+              <span />
             </button>
-          </section>
-        </div>
+          </div>
+          <p className="muted small-text">
+            Preferência salva neste navegador. O painel atualiza automaticamente
+            a cada minuto.
+          </p>
+          <button
+            className="button dark full"
+            onClick={() => setAlertOpen(false)}
+          >
+            <Check size={16} />
+            Concluir
+          </button>
+        </AccessibleModal>
       )}
     </div>
   );

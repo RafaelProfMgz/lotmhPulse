@@ -1,0 +1,55 @@
+{
+  "measuredAt": "2026-11-17T20:18:47.878Z",
+  "environment": "Local production build; mobile emulation; default Lighthouse throttling",
+  "base": "http://localhost:3011",
+  "results": [
+    {
+      "path": "/admin",
+      "theme": "light",
+      "url": "http://localhost:3011/admin",
+      "version": "13.6.0",
+      "scores": {
+        "performance": 100,
+        "accessibility": 96,
+        "best-practices": 100
+      },
+      "metrics": {
+        "fcp": 754.1592,
+        "lcp": 754.1592,
+        "tbt": 23,
+        "cls": 0.0019808897673875684
+      },
+      "failures": [
+        {
+          "id": "color-contrast",
+          "title": "Background and foreground colors do not have a sufficient contrast ratio.",
+          "nodes": [
+            {
+              "selector": "section.services-section > div.filter-row > label.search-input > kbd",
+              "explanation": "Fix any of the following:\n  Element has insufficient color contrast of 2.54 (foreground color: #9aa08f, background color: #f8f9f5, font size: 6.0pt (8px), font weight: normal). Expected contrast ratio of 4.5:1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "path": "/admin",
+      "theme": "dark",
+      "url": "http://localhost:3011/admin",
+      "version": "13.6.0",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100
+      },
+      "metrics": {
+        "fcp": 753.2718,
+        "lcp": 753.2718,
+        "tbt": 25.5,
+        "cls": 0.0019808897673875684
+      },
+      "failures": []
+    }
+  ],
+  "runStatus": "baseline_before_final_contrast_fix"
+}

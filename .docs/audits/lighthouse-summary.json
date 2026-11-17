@@ -1,0 +1,755 @@
+{
+  "measuredAt": "2026-11-17T20:42:44.261Z",
+  "environment": "Local production build; mobile emulation; default Lighthouse throttling",
+  "base": "http://localhost:3011",
+  "results": [
+    {
+      "measuredAt": "2026-11-17T20:36:23.265Z",
+      "path": "/",
+      "theme": "light",
+      "url": "http://localhost:3011/",
+      "version": "13.6.0",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 920.4359,
+        "lcp": 920.4359,
+        "tbt": 24.500000000000227,
+        "cls": 0.009961303357733526
+      },
+      "failures": []
+    },
+    {
+      "measuredAt": "2026-11-17T20:36:35.127Z",
+      "path": "/",
+      "theme": "dark",
+      "url": "http://localhost:3011/",
+      "version": "13.6.0",
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 905.0503000000001,
+        "lcp": 2257.57545,
+        "tbt": 27.499999999999773,
+        "cls": 0.01261776863660655
+      },
+      "failures": [
+        {
+          "id": "largest-contentful-paint",
+          "title": "Largest Contentful Paint"
+        }
+      ]
+    },
+    {
+      "measuredAt": "2026-11-17T20:36:45.602Z",
+      "path": "/mapa-do-site",
+      "theme": "light",
+      "url": "http://localhost:3011/mapa-do-site",
+      "version": "13.6.0",
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 905.645,
+        "lcp": 2258.4674999999997,
+        "tbt": 23,
+        "cls": 0.0111576185882735
+      },
+      "failures": [
+        {
+          "id": "largest-contentful-paint",
+          "title": "Largest Contentful Paint"
+        }
+      ]
+    },
+    {
+      "measuredAt": "2026-11-17T20:36:56.093Z",
+      "path": "/mapa-do-site",
+      "theme": "dark",
+      "url": "http://localhost:3011/mapa-do-site",
+      "version": "13.6.0",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 907.0055,
+        "lcp": 907.0055,
+        "tbt": 39,
+        "cls": 0.0111576185882735
+      },
+      "failures": []
+    },
+    {
+      "measuredAt": "2026-11-17T20:37:06.655Z",
+      "path": "/sobre",
+      "theme": "light",
+      "url": "http://localhost:3011/sobre",
+      "version": "13.6.0",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 904.0781,
+        "lcp": 904.0781,
+        "tbt": 24.499999999999773,
+        "cls": 0
+      },
+      "failures": []
+    },
+    {
+      "measuredAt": "2026-11-17T20:37:16.980Z",
+      "path": "/sobre",
+      "theme": "dark",
+      "url": "http://localhost:3011/sobre",
+      "version": "13.6.0",
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 903.4214,
+        "lcp": 2105.1321000000003,
+        "tbt": 26,
+        "cls": 0
+      },
+      "failures": [
+        {
+          "id": "largest-contentful-paint",
+          "title": "Largest Contentful Paint"
+        }
+      ]
+    },
+    {
+      "measuredAt": "2026-11-17T20:37:27.329Z",
+      "path": "/faq",
+      "theme": "light",
+      "url": "http://localhost:3011/faq",
+      "version": "13.6.0",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 903.0886,
+        "lcp": 903.0886,
+        "tbt": 33,
+        "cls": 0
+      },
+      "failures": []
+    },
+    {
+      "measuredAt": "2026-11-17T20:37:37.633Z",
+      "path": "/faq",
+      "theme": "dark",
+      "url": "http://localhost:3011/faq",
+      "version": "13.6.0",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 903.0278000000001,
+        "lcp": 903.0278000000001,
+        "tbt": 24.5,
+        "cls": 0
+      },
+      "failures": []
+    },
+    {
+      "measuredAt": "2026-11-17T20:37:47.942Z",
+      "path": "/termos",
+      "theme": "light",
+      "url": "http://localhost:3011/termos",
+      "version": "13.6.0",
+      "scores": {
+        "performance": 99,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 902.5568000000001,
+        "lcp": 2103.8352,
+        "tbt": 28.5,
+        "cls": 0
+      },
+      "failures": [
+        {
+          "id": "largest-contentful-paint",
+          "title": "Largest Contentful Paint"
+        }
+      ]
+    },
+    {
+      "measuredAt": "2026-11-17T20:37:58.295Z",
+      "path": "/termos",
+      "theme": "dark",
+      "url": "http://localhost:3011/termos",
+      "version": "13.6.0",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 902.8330000000001,
+        "lcp": 902.8330000000001,
+        "tbt": 24.5,
+        "cls": 0
+      },
+      "failures": []
+    },
+    {
+      "measuredAt": "2026-11-17T20:38:08.620Z",
+      "path": "/privacidade",
+      "theme": "light",
+      "url": "http://localhost:3011/privacidade",
+      "version": "13.6.0",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 902.7881,
+        "lcp": 902.7881,
+        "tbt": 25.499999999999773,
+        "cls": 0
+      },
+      "failures": []
+    },
+    {
+      "measuredAt": "2026-11-17T20:38:18.962Z",
+      "path": "/privacidade",
+      "theme": "dark",
+      "url": "http://localhost:3011/privacidade",
+      "version": "13.6.0",
+      "scores": {
+        "performance": 97,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 903.4993999999999,
+        "lcp": 2656.4993999999997,
+        "tbt": 26.5,
+        "cls": 0
+      },
+      "failures": [
+        {
+          "id": "largest-contentful-paint",
+          "title": "Largest Contentful Paint"
+        }
+      ]
+    },
+    {
+      "measuredAt": "2026-11-17T20:38:29.281Z",
+      "path": "/status/openrouter",
+      "theme": "light",
+      "url": "http://localhost:3011/status/openrouter",
+      "version": "13.6.0",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 903.5228999999999,
+        "lcp": 903.5228999999999,
+        "tbt": 24,
+        "cls": 0.0004557306887059102
+      },
+      "failures": []
+    },
+    {
+      "measuredAt": "2026-11-17T20:38:40.230Z",
+      "path": "/status/openrouter",
+      "theme": "dark",
+      "url": "http://localhost:3011/status/openrouter",
+      "version": "13.6.0",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 904.5717999999999,
+        "lcp": 904.5717999999999,
+        "tbt": 27,
+        "cls": 0.0004557306887059102
+      },
+      "failures": []
+    },
+    {
+      "measuredAt": "2026-11-17T20:38:50.668Z",
+      "path": "/status/supabase",
+      "theme": "light",
+      "url": "http://localhost:3011/status/supabase",
+      "version": "13.6.0",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 903.0069000000001,
+        "lcp": 903.0069000000001,
+        "tbt": 28,
+        "cls": 0
+      },
+      "failures": []
+    },
+    {
+      "measuredAt": "2026-11-17T20:39:01.199Z",
+      "path": "/status/supabase",
+      "theme": "dark",
+      "url": "http://localhost:3011/status/supabase",
+      "version": "13.6.0",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 903.1868,
+        "lcp": 903.1868,
+        "tbt": 24,
+        "cls": 0
+      },
+      "failures": []
+    },
+    {
+      "measuredAt": "2026-11-17T20:39:11.717Z",
+      "path": "/status/github",
+      "theme": "light",
+      "url": "http://localhost:3011/status/github",
+      "version": "13.6.0",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 1053.1781,
+        "lcp": 1053.1781,
+        "tbt": 31.5,
+        "cls": 8.406807854501363e-05
+      },
+      "failures": []
+    },
+    {
+      "measuredAt": "2026-11-17T20:39:22.434Z",
+      "path": "/status/github",
+      "theme": "dark",
+      "url": "http://localhost:3011/status/github",
+      "version": "13.6.0",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 1053.0333,
+        "lcp": 1053.0333,
+        "tbt": 34.5,
+        "cls": 8.406807854501363e-05
+      },
+      "failures": []
+    },
+    {
+      "measuredAt": "2026-11-17T20:39:33.105Z",
+      "path": "/status/cloudflare",
+      "theme": "light",
+      "url": "http://localhost:3011/status/cloudflare",
+      "version": "13.6.0",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 902.8376000000001,
+        "lcp": 902.8376000000001,
+        "tbt": 29.5,
+        "cls": 0.0004841547295848124
+      },
+      "failures": []
+    },
+    {
+      "measuredAt": "2026-11-17T20:39:44.285Z",
+      "path": "/status/cloudflare",
+      "theme": "dark",
+      "url": "http://localhost:3011/status/cloudflare",
+      "version": "13.6.0",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 902.6980000000001,
+        "lcp": 902.6980000000001,
+        "tbt": 25.5,
+        "cls": 0.0004841547295848124
+      },
+      "failures": []
+    },
+    {
+      "measuredAt": "2026-11-17T20:39:54.889Z",
+      "path": "/status/google-cloud",
+      "theme": "light",
+      "url": "http://localhost:3011/status/google-cloud",
+      "version": "13.6.0",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 903.1913999999999,
+        "lcp": 903.1913999999999,
+        "tbt": 33.5,
+        "cls": 0.0004557306887059102
+      },
+      "failures": []
+    },
+    {
+      "measuredAt": "2026-11-17T20:40:05.392Z",
+      "path": "/status/google-cloud",
+      "theme": "dark",
+      "url": "http://localhost:3011/status/google-cloud",
+      "version": "13.6.0",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 903.0012999999999,
+        "lcp": 903.0012999999999,
+        "tbt": 26.5,
+        "cls": 0.0004557306887059102
+      },
+      "failures": []
+    },
+    {
+      "measuredAt": "2026-11-17T20:40:15.742Z",
+      "path": "/status/microsoft",
+      "theme": "light",
+      "url": "http://localhost:3011/status/microsoft",
+      "version": "13.6.0",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 902.8127,
+        "lcp": 902.8127,
+        "tbt": 25.5,
+        "cls": 0.0004557306887059102
+      },
+      "failures": []
+    },
+    {
+      "measuredAt": "2026-11-17T20:40:26.271Z",
+      "path": "/status/microsoft",
+      "theme": "dark",
+      "url": "http://localhost:3011/status/microsoft",
+      "version": "13.6.0",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 903.0065999999999,
+        "lcp": 903.0065999999999,
+        "tbt": 38,
+        "cls": 0.0004557306887059102
+      },
+      "failures": []
+    },
+    {
+      "measuredAt": "2026-11-17T20:40:36.729Z",
+      "path": "/status/xbox",
+      "theme": "light",
+      "url": "http://localhost:3011/status/xbox",
+      "version": "13.6.0",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 903.1649,
+        "lcp": 903.1649,
+        "tbt": 34,
+        "cls": 0.0006956794755505015
+      },
+      "failures": []
+    },
+    {
+      "measuredAt": "2026-11-17T20:40:48.131Z",
+      "path": "/status/xbox",
+      "theme": "dark",
+      "url": "http://localhost:3011/status/xbox",
+      "version": "13.6.0",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 902.9141999999999,
+        "lcp": 902.9141999999999,
+        "tbt": 26.5,
+        "cls": 0.0006956794755505015
+      },
+      "failures": []
+    },
+    {
+      "measuredAt": "2026-11-17T20:40:58.598Z",
+      "path": "/status/claude",
+      "theme": "light",
+      "url": "http://localhost:3011/status/claude",
+      "version": "13.6.0",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 903.0759,
+        "lcp": 903.0759,
+        "tbt": 32,
+        "cls": 0.0003179321425690835
+      },
+      "failures": []
+    },
+    {
+      "measuredAt": "2026-11-17T20:41:09.389Z",
+      "path": "/status/claude",
+      "theme": "dark",
+      "url": "http://localhost:3011/status/claude",
+      "version": "13.6.0",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 903.6325999999999,
+        "lcp": 903.6325999999999,
+        "tbt": 38.683700000000044,
+        "cls": 0.0003179321425690835
+      },
+      "failures": []
+    },
+    {
+      "measuredAt": "2026-11-17T20:41:20.144Z",
+      "path": "/status/vercel",
+      "theme": "light",
+      "url": "http://localhost:3011/status/vercel",
+      "version": "13.6.0",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 903.4276,
+        "lcp": 903.4276,
+        "tbt": 28.5,
+        "cls": 0
+      },
+      "failures": []
+    },
+    {
+      "measuredAt": "2026-11-17T20:41:31.076Z",
+      "path": "/status/vercel",
+      "theme": "dark",
+      "url": "http://localhost:3011/status/vercel",
+      "version": "13.6.0",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 902.7465,
+        "lcp": 902.7465,
+        "tbt": 25.5,
+        "cls": 0
+      },
+      "failures": []
+    },
+    {
+      "measuredAt": "2026-11-17T20:41:41.932Z",
+      "path": "/status/asaas",
+      "theme": "light",
+      "url": "http://localhost:3011/status/asaas",
+      "version": "13.6.0",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 902.9005,
+        "lcp": 902.9005,
+        "tbt": 27,
+        "cls": 8.406807854501363e-05
+      },
+      "failures": []
+    },
+    {
+      "measuredAt": "2026-11-17T20:41:53.126Z",
+      "path": "/status/asaas",
+      "theme": "dark",
+      "url": "http://localhost:3011/status/asaas",
+      "version": "13.6.0",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 902.6148000000001,
+        "lcp": 902.6148000000001,
+        "tbt": 29,
+        "cls": 8.406807854501363e-05
+      },
+      "failures": []
+    },
+    {
+      "measuredAt": "2026-11-17T20:42:03.859Z",
+      "path": "/status/openai",
+      "theme": "light",
+      "url": "http://localhost:3011/status/openai",
+      "version": "13.6.0",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 903.0408,
+        "lcp": 903.0408,
+        "tbt": 51.979600000000005,
+        "cls": 0.0005463780081805335
+      },
+      "failures": []
+    },
+    {
+      "measuredAt": "2026-11-17T20:42:14.838Z",
+      "path": "/status/openai",
+      "theme": "dark",
+      "url": "http://localhost:3011/status/openai",
+      "version": "13.6.0",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 904.1120000000001,
+        "lcp": 904.1120000000001,
+        "tbt": 35.5,
+        "cls": 0.0005463780081805335
+      },
+      "failures": []
+    },
+    {
+      "measuredAt": "2026-11-17T20:42:25.747Z",
+      "path": "/status/hostgator",
+      "theme": "light",
+      "url": "http://localhost:3011/status/hostgator",
+      "version": "13.6.0",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 903.0422000000001,
+        "lcp": 903.0422000000001,
+        "tbt": 29,
+        "cls": 0.0004557306887059102
+      },
+      "failures": []
+    },
+    {
+      "measuredAt": "2026-11-17T20:42:36.204Z",
+      "path": "/status/hostgator",
+      "theme": "dark",
+      "url": "http://localhost:3011/status/hostgator",
+      "version": "13.6.0",
+      "scores": {
+        "performance": 100,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "fcp": 902.8587,
+        "lcp": 902.8587,
+        "tbt": 26,
+        "cls": 0.0004557306887059102
+      },
+      "failures": []
+    }
+  ],
+  "runStatus": "interrupted_on_user_request",
+  "completedScenarios": 36,
+  "expectedScenarios": 44
+}

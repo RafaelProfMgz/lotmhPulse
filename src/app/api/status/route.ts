@@ -1,3 +1,4 @@
+import { normalizeIncident } from "@/lib/statuspage-incidents";
 import {
   services,
   type Status,
@@ -7,14 +8,17 @@ import {
 import {
   readIncidents,
   readSnapshots,
+  readSnapshotSummaries,
   recordSnapshot,
   recordIncident,
   recordComponents,
+  recordIncidentDetails,
 } from "@/lib/store";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 let refreshing: Promise<void> | undefined;
 let refreshedAt = 0;
+const historyFetchedAt = new Map<string, number>();
 const mapStatus = (value: string): Status =>
   (
     ({
@@ -90,18 +94,34 @@ async function refresh() {
               );
             recordComponents(service.id, components);
           }
-          for (const incident of data.incidents || []) {
-            const update = incident.incident_updates?.[0];
-            recordIncident({
-              id: `statuspage:${incident.id}`,
-              service: service.id,
-              title: incident.name,
-              message: update?.body || "Acompanhe a página oficial do serviço.",
-              status:
-                incident.status === "resolved"
-                  ? "operational"
-                  : mapStatus(data.status.indicator),
-            });
+          let recent: unknown[] = [];
+          if (Date.now() - (historyFetchedAt.get(service.id) || 0) > 900000) {
+            try {
+              const historyResponse = await fetch(
+                service.api!.replace("/summary.json", "/incidents.json"),
+                { signal: AbortSignal.timeout(6000), cache: "no-store" },
+              );
+              if (historyResponse.ok) {
+                const historyData = await historyResponse.json();
+                if (Array.isArray(historyData.incidents)) {
+                  recent = historyData.incidents;
+                  historyFetchedAt.set(service.id, Date.now());
+                }
+              }
+            } catch {
+              /* A history feed failure does not invalidate the current status. */
+            }
+          }
+          // The current summary wins over any older copy from the history feed.
+          for (const item of [...recent, ...(data.incidents || [])]) {
+            const normalized = normalizeIncident(item, service.id);
+            if (!normalized) continue;
+            recordIncident(normalized.incident);
+            recordIncidentDetails(
+              service.id,
+              normalized.incident.id,
+              normalized.details,
+            );
           }
           const activeIds = new Set(
             (data.incidents || []).map(
@@ -129,38 +149,49 @@ async function refresh() {
   );
   refreshedAt = Date.now();
 }
-export async function GET() {
+export async function GET(request: Request) {
+  const params = new URL(request.url).searchParams;
+  const serviceId = params.get("service") || undefined;
+  const directory = params.get("view") === "directory" && !serviceId;
+  if (serviceId && !services.some((service) => service.id === serviceId))
+    return Response.json({ error: "Serviço não encontrado." }, { status: 404 });
   if (Date.now() - refreshedAt > 60000) {
     refreshing ??= refresh().finally(() => {
       refreshing = undefined;
     });
     await refreshing;
   }
-  const stored = readSnapshots();
-  const snapshots = services.map((service) => {
-    const s = stored.find((item) => item.service === service.id);
-    if (!s)
+  const stored = directory ? readSnapshotSummaries() : readSnapshots(serviceId);
+  const snapshots = services
+    .filter((service) => !serviceId || service.id === serviceId)
+    .map((service) => {
+      const s = stored.find((item) => item.service === service.id);
+      if (!s)
+        return {
+          service: service.id,
+          status: "unknown" as Status,
+          updatedAt: null,
+          source: "none" as const,
+          history: [],
+        };
       return {
-        service: service.id,
-        status: "unknown" as Status,
-        updatedAt: null,
-        source: "none" as const,
-        history: [],
+        ...s,
+        status:
+          s.updatedAt && Date.now() - Date.parse(s.updatedAt) > 900000
+            ? ("unknown" as Status)
+            : s.status,
       };
-    return {
-      ...s,
-      status:
-        s.updatedAt && Date.now() - Date.parse(s.updatedAt) > 900000
-          ? ("unknown" as Status)
-          : s.status,
-    };
-  });
+    });
   return Response.json(
     {
       snapshots,
-      incidents: readIncidents(),
+      incidents: directory
+        ? []
+        : readIncidents(serviceId).filter((incident) =>
+            services.some((service) => service.id === incident.service),
+          ),
       fetchedAt: new Date().toISOString(),
     } satisfies DashboardData,
-    { headers: { "Cache-Control": "no-store" } },
+    { headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } },
   );
 }

@@ -1,7 +1,13 @@
 import { DatabaseSync } from "node:sqlite";
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
-import type { Incident, Snapshot, Status, ServiceComponent } from "./services";
+import type {
+  Incident,
+  Snapshot,
+  Status,
+  ServiceComponent,
+  IncidentDetails,
+} from "./services";
 let db: DatabaseSync;
 function database() {
   if (db) return db;
@@ -9,7 +15,7 @@ function database() {
   mkdirSync(directory, { recursive: true });
   db = new DatabaseSync(join(directory, "pulse.sqlite"));
   db.exec(
-    `PRAGMA journal_mode=WAL; CREATE TABLE IF NOT EXISTS snapshots (service TEXT PRIMARY KEY,status TEXT NOT NULL,updatedAt TEXT NOT NULL,source TEXT NOT NULL); CREATE TABLE IF NOT EXISTS history (id INTEGER PRIMARY KEY, service TEXT NOT NULL,status TEXT NOT NULL,at TEXT NOT NULL); CREATE TABLE IF NOT EXISTS incidents (id TEXT NOT NULL,service TEXT NOT NULL,title TEXT NOT NULL,message TEXT NOT NULL,status TEXT NOT NULL,createdAt TEXT NOT NULL,updatedAt TEXT NOT NULL,PRIMARY KEY(service,id)); CREATE TABLE IF NOT EXISTS components (service TEXT PRIMARY KEY, payload TEXT NOT NULL); CREATE INDEX IF NOT EXISTS history_service_at ON history(service,at);`,
+    `PRAGMA journal_mode=WAL; CREATE TABLE IF NOT EXISTS snapshots (service TEXT PRIMARY KEY,status TEXT NOT NULL,updatedAt TEXT NOT NULL,source TEXT NOT NULL); CREATE TABLE IF NOT EXISTS history (id INTEGER PRIMARY KEY, service TEXT NOT NULL,status TEXT NOT NULL,at TEXT NOT NULL); CREATE TABLE IF NOT EXISTS incidents (id TEXT NOT NULL,service TEXT NOT NULL,title TEXT NOT NULL,message TEXT NOT NULL,status TEXT NOT NULL,createdAt TEXT NOT NULL,updatedAt TEXT NOT NULL,PRIMARY KEY(service,id)); CREATE TABLE IF NOT EXISTS components (service TEXT PRIMARY KEY, payload TEXT NOT NULL); CREATE TABLE IF NOT EXISTS incident_details (service TEXT NOT NULL,id TEXT NOT NULL,payload TEXT NOT NULL,PRIMARY KEY(service,id)); CREATE TABLE IF NOT EXISTS component_history (id INTEGER PRIMARY KEY,service TEXT NOT NULL,component TEXT NOT NULL,status TEXT NOT NULL,at TEXT NOT NULL); CREATE INDEX IF NOT EXISTS component_history_lookup ON component_history(service,component,id); CREATE INDEX IF NOT EXISTS history_service_at ON history(service,at);`,
   );
   return db;
 }
@@ -67,41 +73,127 @@ export function recordIncident(
       now,
     );
 }
-export function readSnapshots(): Snapshot[] {
+export function readSnapshots(service?: string): Snapshot[] {
   return (
-    database().prepare("SELECT * FROM snapshots").all() as unknown as Omit<
+    (service
+      ? database()
+          .prepare("SELECT * FROM snapshots WHERE service=?")
+          .all(service)
+      : database().prepare("SELECT * FROM snapshots").all()) as unknown as Omit<
       Snapshot,
       "history"
     >[]
   ).map((s) => ({
     ...s,
-    components: JSON.parse(
-      (
-        database()
-          .prepare("SELECT payload FROM components WHERE service=?")
-          .get(s.service) as { payload: string } | undefined
-      )?.payload || "[]",
-    ) as ServiceComponent[],
+    components: (
+      JSON.parse(
+        (
+          database()
+            .prepare("SELECT payload FROM components WHERE service=?")
+            .get(s.service) as { payload: string } | undefined
+        )?.payload || "[]",
+      ) as ServiceComponent[]
+    ).map((component) =>
+      service
+        ? {
+            ...component,
+            history: database()
+              .prepare(
+                "SELECT status,at FROM component_history WHERE service=? AND component=? AND at>=? ORDER BY id",
+              )
+              .all(
+                s.service,
+                component.id,
+                new Date(Date.now() - 30 * 86400000).toISOString(),
+              )
+              .map((row) => ({ ...row })) as unknown as Snapshot["history"],
+          }
+        : component,
+    ),
     history: database()
       .prepare(
         "SELECT status,at FROM history WHERE service=? AND at >= datetime('now','-30 days') ORDER BY id",
       )
-      .all(s.service) as unknown as Snapshot["history"],
+      .all(s.service)
+      .map((row) => ({ ...row })) as unknown as Snapshot["history"],
   }));
 }
-export function readIncidents(): Incident[] {
-  return database()
-    .prepare("SELECT * FROM incidents ORDER BY updatedAt DESC LIMIT 100")
-    .all() as unknown as Incident[];
+export function readIncidents(
+  service?: string,
+  ordering: "created" | "updated" = "created",
+): Incident[] {
+  const d = database();
+  const base =
+    "SELECT i.* FROM incidents i LEFT JOIN incident_details d ON i.service=d.service AND i.id=d.id";
+  const order =
+    ordering === "updated"
+      ? " ORDER BY COALESCE(json_extract(d.payload,'$.sourceUpdatedAt'),i.updatedAt) DESC LIMIT 100"
+      : " ORDER BY COALESCE(json_extract(d.payload,'$.sourceCreatedAt'),i.createdAt) DESC LIMIT 100";
+  const rows = (service
+    ? d.prepare(base + " WHERE i.service=?" + order).all(service)
+    : d.prepare(base + order).all()) as unknown as Incident[];
+  return rows.map((incident) => ({
+    ...incident,
+    ...JSON.parse(
+      (
+        d
+          .prepare(
+            "SELECT payload FROM incident_details WHERE service=? AND id=?",
+          )
+          .get(incident.service, incident.id) as { payload: string } | undefined
+      )?.payload || "{}",
+    ),
+  }));
+}
+
+export function recordIncidentDetails(
+  service: string,
+  id: string,
+  details: IncidentDetails,
+) {
+  database()
+    .prepare(
+      "INSERT INTO incident_details VALUES (?,?,?) ON CONFLICT(service,id) DO UPDATE SET payload=excluded.payload",
+    )
+    .run(service, id, JSON.stringify(details));
 }
 
 export function recordComponents(
   service: string,
   components: ServiceComponent[],
 ) {
-  database()
-    .prepare(
+  const d = database();
+  const now = new Date().toISOString();
+  const latest = d.prepare(
+    "SELECT status,at FROM component_history WHERE service=? AND component=? ORDER BY id DESC LIMIT 1",
+  );
+  const insert = d.prepare(
+    "INSERT INTO component_history(service,component,status,at) VALUES (?,?,?,?)",
+  );
+  d.exec("BEGIN");
+  try {
+    d.prepare(
       "INSERT INTO components VALUES (?,?) ON CONFLICT(service) DO UPDATE SET payload=excluded.payload",
-    )
-    .run(service, JSON.stringify(components));
+    ).run(service, JSON.stringify(components));
+    for (const component of components) {
+      const previous = latest.get(service, component.id) as
+        { status: Status; at: string } | undefined;
+      if (
+        !previous ||
+        previous.status !== component.status ||
+        Date.now() - Date.parse(previous.at) > 3600000
+      )
+        insert.run(service, component.id, component.status, now);
+    }
+    d.exec("COMMIT");
+  } catch (error) {
+    d.exec("ROLLBACK");
+    throw error;
+  }
+}
+
+export function readSnapshotSummaries(): Snapshot[] {
+  return (
+    database().prepare("SELECT * FROM snapshots").all() as unknown as Snapshot[]
+  ).map((snapshot) => ({ ...snapshot, history: [] }));
 }
