@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { dailyHistory } from "../lib/status-history.ts";
+import { dailyHistory } from "../src/lib/status-history.ts";
 test("unobserved days remain unknown and the worst daily state wins", () => {
   const days = dailyHistory(
     [

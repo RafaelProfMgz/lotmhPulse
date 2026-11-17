@@ -8,7 +8,7 @@ import {
   recordSnapshot,
   readIncidents,
   readSnapshots,
-} from "../lib/store.ts";
+} from "../src/lib/store.ts";
 const directory = mkdtempSync(join(tmpdir(), "pulse-store-test-"));
 process.env.PULSE_DATA_DIR = directory;
 after(() => rmSync(directory, { recursive: true, force: true }));
@@ -44,7 +44,7 @@ test("history records changes without duplicating repeated observations", () => 
 });
 
 test("provider components persist independently of aggregate observations", async () => {
-  const { recordComponents } = await import("../lib/store.ts");
+  const { recordComponents } = await import("../src/lib/store.ts");
   const components = [
     {
       id: "actions",

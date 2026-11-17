@@ -21,6 +21,10 @@ Abra http://localhost:3000. A área pública permite escolher um serviço e cons
 
 O site começa consultando as páginas oficiais. No admin, a opção “Explorar demonstração” permite visualizar dados fictícios, sempre identificados na interface. Favoritos e a preferência de alertas no painel são salvos neste navegador. Não são enviados e-mails ou notificações em segundo plano.
 
+## Aparência
+
+O seletor no cabeçalho oferece Claro, Escuro e Sistema. A escolha fica salva neste navegador e é compartilhada entre a lista, as páginas dos serviços e o admin. Sistema é o padrão e acompanha automaticamente mudanças no tema do dispositivo.
+
 ## Receber eventos
 
 ```sh
@@ -36,7 +40,7 @@ O endpoint usa um **formato próprio**. Payloads nativos de Statuspage, AWS Even
 
 ## Fontes e histórico
 
-O catálogo fica em `lib/services.ts`; adicione serviços ali para expandir o painel. Serviços com `api` tentam ler `/api/v2/summary.json`. AWS, Microsoft, Stripe e Google Cloud aguardam integração por webhook. Falhas de rede nunca são traduzidas em “Operacional”. A última observação perde validade após 15 minutos. Eventos de webhook têm prioridade por 15 minutos sobre consultas oficiais.
+O catálogo fica em `src/lib/services.ts`; adicione serviços ali para expandir o painel. Serviços com `api` tentam ler `/api/v2/summary.json`. AWS, Microsoft, Stripe e Google Cloud aguardam integração por webhook. Falhas de rede nunca são traduzidas em “Operacional”. A última observação perde validade após 15 minutos. Eventos de webhook têm prioridade por 15 minutos sobre consultas oficiais.
 
 `GET /api/status` consulta as fontes no máximo uma vez por minuto por processo. A interface atualiza a cada minuto enquanto aberta; não há agendador em segundo plano. Consultas registram no máximo uma amostra por hora, além de mudanças de estado. No admin, as barras mostram as últimas 24/60 amostras. Nas páginas públicas, cada barra mostra o pior estado observado no dia UTC, nos últimos 7/30 dias. Dias sem observações aparecem em cinza. Nenhum desses gráficos representa um SLA ou uma medição contínua de disponibilidade. Percentuais de uptime aparecem apenas na demonstração.
 
@@ -51,7 +55,7 @@ npm run build
 npm start
 ```
 
-Use um servidor/container **Node.js 24+ com volume persistente**, em uma única instância. Não publique esta versão em função serverless com filesystem efêmero: para Vercel ou múltiplas instâncias, substitua `lib/store.ts` por PostgreSQL ou outro banco compartilhado. A hospedagem Sites usa Workers e não executa diretamente este backend Next.js com SQLite nativo; o projeto permanece no workspace, pronto para hospedagem Node.
+Use um servidor/container **Node.js 24+ com volume persistente**, em uma única instância. Não publique esta versão em função serverless com filesystem efêmero: para Vercel ou múltiplas instâncias, substitua `src/lib/store.ts` por PostgreSQL ou outro banco compartilhado. A hospedagem Sites usa Workers e não executa diretamente este backend Next.js com SQLite nativo; o projeto permanece no workspace, pronto para hospedagem Node.
 
 ## Validação
 
@@ -62,4 +66,5 @@ npm run build
 ```
 
 Referência: [Route Handlers do Next.js](https://nextjs.org/docs/app/getting-started/route-handlers).
+
 # lotmhPulse

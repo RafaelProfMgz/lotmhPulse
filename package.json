@@ -8,7 +8,7 @@
     "start": "next start --hostname 0.0.0.0",
     "typecheck": "tsc --noEmit",
     "test": "node --experimental-strip-types --test tests/*.test.ts",
-    "format": "prettier --write app components lib tests proxy.ts README.md package.json tsconfig.json"
+    "format": "prettier --write src tests README.md package.json tsconfig.json"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",

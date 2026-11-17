@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { authorized, parseWebhook } from "../lib/webhook.ts";
+import { authorized, parseWebhook } from "../src/lib/webhook.ts";
 test("reject missing or wrong webhook credentials", () => {
   assert.equal(authorized(null, "secret"), false);
   assert.equal(authorized("Bearer secret", undefined), false);

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { authorizedAdmin } from "../lib/admin-auth.ts";
+import { authorizedAdmin } from "../src/lib/admin-auth.ts";
 const header = `Basic ${Buffer.from("admin:private-test-password").toString("base64")}`;
 test("admin stays closed without configured credentials", () => {
   assert.equal(authorizedAdmin(header, undefined, undefined), false);

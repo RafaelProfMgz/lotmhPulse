@@ -15,6 +15,7 @@ import {
   RefreshCw,
   Search,
 } from "lucide-react";
+import ThemeSelector from "@/components/theme-selector";
 import Brand from "@/components/service-brand";
 import {
   services,
@@ -163,10 +164,9 @@ export default function PublicStatus({ service }: { service?: Service }) {
           </span>
           LotmhPulse<span className="ps-wordmark-dot">.</span>
         </Link>
-        <span className="ps-header-note">
-          <i />
-          Status dos serviços, em um só lugar
-        </span>
+        <div className="ps-header-actions">
+          <ThemeSelector />
+        </div>
       </header>
       <main className={`ps-main ${service ? "ps-detail" : "ps-directory"}`}>
         {service ? (
@@ -179,7 +179,6 @@ export default function PublicStatus({ service }: { service?: Service }) {
               <div className="ps-title-brand">
                 <Brand service={service} />
                 <div>
-                  <span className="ps-eyebrow">STATUS DO SERVIÇO</span>
                   <h1>
                     {service.name}
                     <span> Status</span>
@@ -218,13 +217,13 @@ export default function PublicStatus({ service }: { service?: Service }) {
                       ? "Não foi possível atualizar o status"
                       : bannerTitles[current]}
                 </h2>
-                <p>
-                  {error
-                    ? "As últimas observações permanecem abaixo. Consulte a página oficial para confirmar."
-                    : current === "unknown"
-                      ? "Ainda não há dados recentes suficientes para informar o estado deste serviço."
-                      : "As atualizações são exibidas automaticamente nesta página."}
-                </p>
+                {(error || current === "unknown") && (
+                  <p>
+                    {error
+                      ? "As últimas observações permanecem abaixo. Consulte a página oficial para confirmar."
+                      : "Ainda não há dados recentes suficientes para informar o estado deste serviço."}
+                  </p>
+                )}
               </div>
             </section>
             <div className="ps-updated">
@@ -443,15 +442,7 @@ export default function PublicStatus({ service }: { service?: Service }) {
         ) : (
           <>
             <section className="ps-hero">
-              <span className="ps-eyebrow">
-                <span />
-                UM OLHAR NA SUA STACK
-              </span>
-              <h1>Sua stack está no ar?</h1>
-              <p>
-                Escolha um serviço para ver o status
-                <br className="ps-mobile-break" /> e as últimas atualizações.
-              </p>
+              <h1>Status dos serviços</h1>
             </section>
             <div className="ps-directory-toolbar">
               <label className="ps-search">
@@ -517,7 +508,6 @@ export default function PublicStatus({ service }: { service?: Service }) {
             <p className="ps-directory-note">
               <RefreshCw size={12} />
               Atualização automática a cada minuto.
-              <span>Escolha um serviço para saber mais.</span>
             </p>
           </>
         )}
@@ -527,7 +517,6 @@ export default function PublicStatus({ service }: { service?: Service }) {
           <Activity size={15} />
           LotmhPulse.
         </Link>
-        <span>Menos ruído. Mais contexto.</span>
         <span className="ps-footer-about">
           Informações públicas dos provedores. O LotmhPulse é independente.
         </span>

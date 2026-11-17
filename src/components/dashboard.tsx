@@ -38,6 +38,7 @@ import {
   type Category,
 } from "@/lib/services";
 import { demoData } from "@/lib/demo";
+import ThemeSelector from "@/components/theme-selector";
 import Brand from "@/components/service-brand";
 type View = "overview" | "incidents" | "favorites" | "webhooks";
 function relative(date: string) {
@@ -275,6 +276,7 @@ export default function Dashboard() {
             </strong>
           </div>
           <div className="topbar-right">
+            <ThemeSelector />
             <span className="live-pill">
               <span className={`tiny-dot ${mode === "demo" ? "amber" : ""}`} />
               {mode === "demo" ? "Modo demonstração" : "Monitoramento ao vivo"}
